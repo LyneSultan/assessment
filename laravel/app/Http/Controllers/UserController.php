@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -22,7 +22,7 @@ class UserController extends Controller
         ]);
     }
 
-    function create_course(Request $request) {
+    function create_user(Request $request) {
         $request->validate([
             'name' => 'required|string',
             'password' => 'required|string',
@@ -39,12 +39,14 @@ class UserController extends Controller
         ]);
     }
 
-    function update_course($id,Request $request,) {
+    function update_user($id,Request $request,) {
+
         $request->validate([
             'name' => 'required|string',
             'password' => 'required|string',
             'email' => 'required|string|email',
         ]);
+
         $user = User::find($id)->update([
             "name" => $request->name,
             "password" => $request->password,
@@ -56,7 +58,7 @@ class UserController extends Controller
         ]);
     }
 
-    function delete_course($id) {
+    function delete_user($id) {
         $user = User::find($id)->delete();
 
         return response()->json([
