@@ -1,6 +1,7 @@
 <?php
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\UpdateRequests;
+use App\Http\Controllers\ProjectController;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -21,3 +22,10 @@ Route::get('/user', function (Request $request) {
 
 
 // });
+Route::prefix("/projects")->group(function() {
+    Route::get("/", [ProjectController::class, "get_projects"]);
+    Route::post("/", [ProjectController::class, "create_project"]);
+    Route::get("/{id}", [ProjectController::class, "get_project"]);
+    Route::put("/{id}", [ProjectController::class, "update_project"]);
+    Route::delete("/{id}", [ProjectController::class, "delete_project"]);
+  });
