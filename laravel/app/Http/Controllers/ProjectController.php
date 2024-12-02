@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Project;
 use Illuminate\Http\Request;
 
 class ProjectController extends Controller
@@ -32,7 +32,7 @@ class ProjectController extends Controller
 
         return response()->json([
             "new_user" => $user
-        ]);
+        ],200);
     }
 
     function update_project($id,Request $request,) {
@@ -47,7 +47,7 @@ class ProjectController extends Controller
 
         return response()->json([
             "update_project" => $project
-        ]);
+        ],200);
     }
 
     function delete_project($id) {
@@ -55,6 +55,6 @@ class ProjectController extends Controller
 
         return response()->json([
             "delete_project" => $project
-        ]);
+        ],200);
     }
 }
