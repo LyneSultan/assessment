@@ -1,18 +1,27 @@
 import { createContext, useEffect, useState } from "react";
 import apiRoutes from './../utils/api';
+
 export const projectContext = createContext();
 
 const ProjectProvider = ({ children }) => {
 
   const [projects, setProjects] = useState([]);
 
+  // useEffect(() => {
+  //   axios
+  //     .get(apiRoutes.getProjects)
+  //     .then((response) => setProjects(response.data))
+  //     .catch((error) => console.error('Error fetching projects:', error));
+  // }, []);
+
   useEffect(() => {
-    axios
-      .get(apiRoutes.getProjects)
-      .then((response) => setProjects(response.data))
+    fetch(apiRoutes.getProjects)
+      .then((response) => {
+        console.log(response.json());
+      })
+      .then((data) => setProjects(data))
       .catch((error) => console.error('Error fetching projects:', error));
   }, []);
-
   return (
     <projectContext.Provider
       value={{
@@ -24,3 +33,4 @@ const ProjectProvider = ({ children }) => {
 
 
 }
+export default ProjectProvider;

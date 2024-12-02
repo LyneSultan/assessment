@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import Project from "../components/Project";
 import { projectContext } from "../context/projectContext";
 
