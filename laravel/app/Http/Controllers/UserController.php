@@ -23,7 +23,11 @@ class UserController extends Controller
     }
 
     function create_course(Request $request) {
-
+        $request->validate([
+            'name' => 'required|string',
+            'password' => 'required|string',
+            'email' => 'required|string|email',
+        ]);
         $user = User::create([
             "name" => $request->name,
             "password" => $request->password,
@@ -36,6 +40,11 @@ class UserController extends Controller
     }
 
     function update_course($id,Request $request,) {
+        $request->validate([
+            'name' => 'required|string',
+            'password' => 'required|string',
+            'email' => 'required|string|email',
+        ]);
         $user = User::find($id)->update([
             "name" => $request->name,
             "password" => $request->password,
