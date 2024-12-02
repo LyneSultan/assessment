@@ -17,6 +17,7 @@ const ProjectProvider = ({ children }) => {
   useEffect(() => {
     fetch(apiRoutes.getProjects)
       .then((response) => {
+        response.json();
         console.log(response.json());
       })
       .then((data) => setProjects(data))
