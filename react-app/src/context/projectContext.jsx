@@ -13,6 +13,7 @@ const ProjectProvider = ({ children }) => {
   //     .then((response) => setProjects(response.data))
   //     .catch((error) => console.error('Error fetching projects:', error));
   // }, []);
+  //test
 
   useEffect(() => {
     fetch(apiRoutes.getProjects)
