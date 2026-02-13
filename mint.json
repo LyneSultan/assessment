@@ -1,0 +1,11 @@
+{
+  "name": "My Project",
+  "navigation": [
+    {
+      "group": "Getting Started",
+      "pages": [
+        "introduction"
+      ]
+    }
+  ]
+}
